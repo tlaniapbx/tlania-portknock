@@ -2,14 +2,15 @@
 
 Summary: Single-packet port-knocking utility for Issabel
 Name: issabel-portknock
-Group: Applications/System
-Version: 4.0.0
-Release: 3 
-License: GPL
+Version: 5.0.0
+Release: 1%{?dist}
+License: GPL-2.0-or-later
+URL: https://github.com/IssabelFoundation/portknock
 Source0: issabel-%{modname}-%{version}.tar.gz
+BuildRequires: gcc
+BuildRequires: make
 BuildRequires: libpcap-devel
 Packager: Issabel Foundation
-BuildRoot: %{_tmppath}/%{name}-%{version}-root
 Obsoletes: elastix-portknock
 
 %description
@@ -19,18 +20,31 @@ payload is a well-formed port knocking packet. The actual decryption is
 delegated to the helper program specified in the command line.
 
 %prep
-%setup -n %{name}-%{version}
+%setup -q -n %{name}-%{version}
 
 %build
-%__make
+%make_build CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}" LDLIBS=-lpcap
+
+%check
+tests/run-tests.sh
 
 %install
-rm -rf %{buildroot}
-mkdir -p %{buildroot}%{_sbindir}/
-cp udp-portknock $RPM_BUILD_ROOT%{_sbindir}/
+install -D -m 0755 udp-portknock %{buildroot}%{_sbindir}/udp-portknock
 
 %files
-%defattr(755,root,root)
+%doc README.md
 %{_sbindir}/udp-portknock
 
 %changelog
+* Mon Nov 16 2026 Issabel modernization <noreply@localhost> - 5.0.0-1
+- Build on AlmaLinux 10 with the distribution hardening flags.
+- Packet parsing reads every header field only within the captured length
+  (IHL, IP and UDP lengths in network byte order); only unfragmented IPv4
+  is accepted and the payload is checked against the validator limits.
+- Knocks are rate limited per source (1 s) and at most 8 validator
+  processes run at once; the capture socket is not inherited by them.
+- sigaction() instead of signal()/siginterrupt(); startup errors are
+  reported before daemonizing; PID file in /run (one per interface, -P to
+  override).
+- The mcrypt sample client is gone: issabel-security ships a working one
+  in /usr/src/portknock-client-sample.

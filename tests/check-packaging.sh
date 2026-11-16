@@ -1,0 +1,35 @@
+#!/bin/sh
+# Static checks of the RPM spec and the Makefile: hardening flags reach the
+# compiler, build dependencies are declared, no file dependencies.
+set -eu
+
+root=$(cd "$(dirname "$0")/.." && pwd)
+spec="$root/issabel-portknock.spec"
+fail=0
+
+check() {
+    if eval "$2"; then echo "ok: $1"; else echo "FAIL: $1"; fail=1; fi
+}
+
+check "spec builds with %make_build and the distribution flags" \
+    "grep -Eq '^%make_build CFLAGS=\"%\{optflags\}\" LDFLAGS=\"%\{build_ldflags\}\" LDLIBS=-lpcap\$' '$spec'"
+for dep in gcc make libpcap-devel; do
+    check "BuildRequires $dep" "grep -Eq '^BuildRequires:[[:space:]]*$dep\$' '$spec'"
+done
+check "no file requires" "! grep -Eq '^(Requires|Requires\\(.*\\)|BuildRequires):[[:space:]]*/' '$spec'"
+check "no BuildRoot/defattr leftovers" "! grep -Eq '^(BuildRoot:|%defattr)' '$spec'"
+check "installs /usr/sbin/udp-portknock" "grep -Eq '^%\{_sbindir\}/udp-portknock\$' '$spec'"
+check "version and changelog agree" \
+    "v=\$(sed -n 's/^Version:[[:space:]]*//p' '$spec'); r=\$(sed -n 's/^Release:[[:space:]]*\\([0-9]*\\).*/\\1/p' '$spec'); grep -A1 '^%changelog' '$spec' | grep -q -- \"- \$v-\$r\$\""
+if ls "$root"/LICENSE* "$root"/COPYING* >/dev/null 2>&1; then
+    check "license file shipped with %license" "grep -Eq '^%license ' '$spec'"
+fi
+check "no mcrypt sample client" "! grep -rqs mcrypt_ '$root/client'"
+
+# The Makefile must honour the flags given on the command line
+out=$(make -s -n -C "$root" -B udp-portknock CC=cc CFLAGS=-DCHECK_CFLAGS LDFLAGS=-DCHECK_LDFLAGS LDLIBS=-lcheck_ldlibs)
+check "Makefile passes CFLAGS" "echo '$out' | grep -q -- -DCHECK_CFLAGS"
+check "Makefile passes LDFLAGS" "echo '$out' | grep -q -- -DCHECK_LDFLAGS"
+check "Makefile passes LDLIBS after the source" "echo '$out' | grep -q -- 'udp-portknock.c -lcheck_ldlibs'"
+
+exit $fail
