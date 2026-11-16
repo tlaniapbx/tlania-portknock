@@ -6,47 +6,51 @@
  |___|___/___/\__,_|_.__/ \___|_|
 ```
 
-Issabel is an open source distribution and GUI for Unified Communications systems forked from Elastix&copy;
+Issabel es una distribución y una interfaz gráfica de código abierto para sistemas de comunicaciones unificadas, derivada de Elastix&copy;.
 
-It uses the [Asterisk©](http://www.asterisk.org/ "Asterisk Home Page") open source PBX software as its core.
+Usa como núcleo el software de PBX de código abierto [Asterisk©](http://www.asterisk.org/ "Página de Asterisk").
 
 Port Knock
 ----
 
-Port Knock Daemon for Issabel (`/usr/sbin/udp-portknock`, package
-`issabel-portknock`).
+Demonio de port knocking de Issabel (`/usr/sbin/udp-portknock`, paquete `issabel-portknock`).
 
-    udp-portknock -i interface -p udp-port -s /path/to/validator [-P pidfile]
+    udp-portknock -i interfaz -p puerto-udp -s /ruta/al/validador [-P archivo-pid]
 
-It listens with libpcap for IPv4 UDP packets to `udp-port` on `interface`,
-checks that the payload has the form `username:base64payload` (username up to
-64 characters of `A-Z a-z 0-9 _ @ .`, 4 to 4096 base64 characters plus at most
-two `=`) and runs the validator, without a shell, as
+Escucha con libpcap los paquetes UDP IPv4 dirigidos a `puerto-udp` en `interfaz`, comprueba
+que el contenido tenga la forma `usuario:cargabase64` (usuario de hasta 64 caracteres
+`A-Z a-z 0-9 _ @ .`, de 4 a 4096 caracteres base64 más dos `=` como máximo) y ejecuta el
+validador, sin shell, así:
 
-    validator interface source-ipv4 username base64payload
+    validador interfaz ipv4-origen usuario cargabase64
 
-Decryption and authorization are the validator's job. In Issabel the
-`issabel-portknock.service` unit of `issabel-security` starts one listener per
-protected interface with `/usr/bin/issabel-portknock-validate`.
+Descifrar y autorizar es tarea del validador. En Issabel, la unidad `issabel-portknock.service`
+de `issabel-security` arranca un proceso por cada interfaz protegida con
+`/usr/bin/issabel-portknock-validate`. El cliente de ejemplo está en `issabel-security`
+(`/usr/src/portknock-client-sample/portknock-client.go`).
 
-- Every header field is read only within the captured length; IP options,
-  fragments, IPv6 and inconsistent IP/UDP lengths are handled or rejected.
-- A source can knock once per second and at most 8 validators run at once;
-  dropped knocks are summarized in the log every minute.
-- Startup errors go to stderr with a non-zero exit status, then the program
-  daemonizes, logs to `/var/log/udp-portknock.log` (SIGHUP reopens it) and
-  writes its PID to `/run/udp-portknock-<interface>.pid` (or `-P`).
-
-A sample client lives in `issabel-security`
-(`/usr/src/portknock-client-sample/portknock-client.go`); the old PHP client
-needed the removed mcrypt extension and is gone.
-
-Build and tests
+Modernización (rama `modernization`)
 ----
 
-    make                 # honours CC, CFLAGS, LDFLAGS and LDLIBS
-    make test            # parser unit tests (ASan/UBSan when available) and packaging checks
+Este fork porta el demonio a **AlmaLinux 10**, junto con los forks `security` (que lo
+recomienda e incluye la unidad systemd y el validador) y `packetbl`.
 
+- **Empaquetado:** spec modernizado; compila en EL10 (gcc 14, `libpcap-devel` de CRB) con las
+  opciones de endurecimiento de RPM. `make` respeta `CC`, `CFLAGS`, `LDFLAGS` y `LDLIBS`, y el
+  `%check` del RPM ejecuta las pruebas. Se eliminó el cliente PHP de ejemplo, que necesitaba
+  la extensión mcrypt (ya no existe en PHP 8).
+- **Captura:** usa captura en modo inmediato; antes el demonio no recibía los toques.
+- **Seguridad:** cada campo de cabecera se lee solo dentro de la longitud capturada; se manejan
+  o rechazan opciones IP, fragmentos, IPv6 y longitudes IP/UDP inconsistentes. Un origen puede
+  tocar una vez por segundo y corren como máximo 8 validadores a la vez; los toques descartados
+  se resumen en el log cada minuto.
+- **Proceso:** los errores de arranque van a stderr con código de salida distinto de cero;
+  después el programa pasa a segundo plano, escribe en `/var/log/udp-portknock.log` (SIGHUP lo
+  reabre) y guarda su PID en `/run/udp-portknock-<interfaz>.pid` (o en `-P`).
+
+**Pruebas:** `make test` (equivale a `tests/run-tests.sh`): pruebas unitarias del analizador
+(con ASan/UBSan cuando están disponibles) y comprobaciones del empaquetado. La capa de docker
+`securitymodule` compila e instala este RPM junto con `security` para probar un toque real.
 
 License
 ----
