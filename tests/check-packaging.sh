@@ -32,4 +32,9 @@ check "Makefile passes CFLAGS" "echo '$out' | grep -q -- -DCHECK_CFLAGS"
 check "Makefile passes LDFLAGS" "echo '$out' | grep -q -- -DCHECK_LDFLAGS"
 check "Makefile passes LDLIBS after the source" "echo '$out' | grep -q -- 'udp-portknock.c -lcheck_ldlibs'"
 
+# License: GPL-3.0-or-later with its text shipped
+check "spec: License GPL-3.0-or-later" "grep -qx 'License: GPL-3.0-or-later' '$spec'"
+check "LICENSE is the GPLv3 text" "sed -n 2p '$root/LICENSE' | grep -q 'Version 3, 29 June 2007'"
+check "spec ships LICENSE with %license" "grep -qx '%license LICENSE' '$spec'"
+
 exit $fail
