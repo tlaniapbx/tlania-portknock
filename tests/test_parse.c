@@ -198,9 +198,36 @@ static void test_rate_limit(void)
 	CHECK(PortKnock_rate_allow(t, 4, htonl(0x0a000009), 20500) == 0, "recent source still limited");
 }
 
+/* DLT_PPP: the IPv4 header follows a 4-byte HDLC-framed PPP header
+ * (ff 03 00 21) or a 2-byte one (00 21); udp-portknock used 12 */
+static void test_ppp(void)
+{
+	unsigned char eth[256], ppp[256];
+	size_t n = build_frame(eth, sizeof(eth), 5, IPPROTO_UDP, PORT, "admin:QUJDREVGR0g=", 0);
+	size_t iplen = n - ETH;
+	PortKnockKnock k;
+
+	ppp[0] = 0xff; ppp[1] = 0x03; ppp[2] = 0x00; ppp[3] = 0x21;
+	memcpy(ppp + 4, eth + ETH, iplen);
+	CHECK(PortKnock_ppp_offset(ppp, 4 + iplen) == 4, "PPP with HDLC framing: IPv4 at offset 4");
+	CHECK(PortKnock_parse_packet(ppp, 4 + iplen, PortKnock_ppp_offset(ppp, 4 + iplen), PORT, &k) == PK_ACCEPT,
+		"knock over PPP (HDLC framing) accepted");
+
+	ppp[0] = 0x00; ppp[1] = 0x21;
+	memcpy(ppp + 2, eth + ETH, iplen);
+	CHECK(PortKnock_ppp_offset(ppp, 2 + iplen) == 2, "PPP without framing: IPv4 at offset 2");
+	CHECK(PortKnock_parse_packet(ppp, 2 + iplen, PortKnock_ppp_offset(ppp, 2 + iplen), PORT, &k) == PK_ACCEPT,
+		"knock over PPP (no framing) accepted");
+
+	ppp[0] = 0xff; ppp[1] = 0x03; ppp[2] = 0x80; ppp[3] = 0x21;	/* IPCP, not IPv4 */
+	CHECK(PortKnock_ppp_offset(ppp, 4 + iplen) == PK_NO_OFFSET, "PPP control protocol frame ignored");
+	CHECK(PortKnock_ppp_offset(ppp, 1) == PK_NO_OFFSET, "truncated PPP header ignored");
+}
+
 int main(void)
 {
 	test_packets();
+	test_ppp();
 	test_rate_limit();
 	if (failures) {
 		fprintf(stderr, "%d of %d checks failed\n", failures, checks);

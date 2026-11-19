@@ -86,6 +86,8 @@ typedef struct {
 
 int PortKnock_parse_payload(const unsigned char *, size_t, PortKnockKnock *);
 int PortKnock_parse_packet(const unsigned char *, size_t, size_t, uint16_t, PortKnockKnock *);
+size_t PortKnock_ppp_offset(const unsigned char *, size_t);
+#define PK_NO_OFFSET ((size_t)-1)
 int PortKnock_rate_allow(PortKnockRateSlot *, size_t, uint32_t, uint64_t);
 
 static uint16_t get_be16(const unsigned char *p)
@@ -135,6 +137,17 @@ int PortKnock_parse_payload(const unsigned char *data, size_t length, PortKnockK
 	memcpy(k->encoded, data + start, b64_len + pad_len);
 	k->encoded[b64_len + pad_len] = '\0';
 	return 1;
+}
+
+/* DLT_PPP: offset of the IPv4 header after the PPP header, which is 4 bytes
+ * with HDLC-like framing (ff 03 00 21) and 2 without it (00 21), or
+ * PK_NO_OFFSET when the frame does not carry IPv4. */
+size_t PortKnock_ppp_offset(const unsigned char *pkt, size_t caplen)
+{
+	if (caplen >= 4 && pkt[0] == 0xff && pkt[1] == 0x03)
+		return (pkt[2] == 0x00 && pkt[3] == 0x21) ? 4 : PK_NO_OFFSET;
+	if (caplen >= 2 && pkt[0] == 0x00 && pkt[1] == 0x21) return 2;
+	return PK_NO_OFFSET;
 }
 
 /* Parses one captured frame whose IPv4 header starts at ip_offset. Every
@@ -216,6 +229,7 @@ typedef struct
 	FILE * logfile;
 	pcap_t * pcap_handle;
 	unsigned int ip_offset;
+	int ppp;		/* DLT_PPP: the offset depends on the framing of each frame */
 	int pidfile_written;
 
 	PortKnockRateSlot rate[PK_RATE_SLOTS];
@@ -453,7 +467,8 @@ static int PortKnock_setup(PortKnock * pk)
 		pk->ip_offset = 21;
 		break;
 	case DLT_PPP:
-		pk->ip_offset = 12;
+		pk->ip_offset = 4;
+		pk->ppp = 1;
 		break;
 	case DLT_NULL:
 		pk->ip_offset = 4;
@@ -528,7 +543,13 @@ static void PortKnock_packet(u_char * data, const struct pcap_pkthdr * packet_in
 	PortKnock * pk = (PortKnock *)data;
 	PortKnockKnock k;
 
-	if (PortKnock_parse_packet(packet_data, packet_info->caplen, pk->ip_offset,
+	size_t offset = pk->ip_offset;
+
+	if (pk->ppp) {
+		offset = PortKnock_ppp_offset(packet_data, packet_info->caplen);
+		if (offset == PK_NO_OFFSET) return;
+	}
+	if (PortKnock_parse_packet(packet_data, packet_info->caplen, offset,
 			pk->udp_port, &k) != PK_ACCEPT)
 		return;
 	PortKnock_spawn(pk, &k);

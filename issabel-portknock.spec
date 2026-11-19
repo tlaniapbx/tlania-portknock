@@ -3,7 +3,7 @@
 Summary: Single-packet port-knocking utility for Issabel
 Name: issabel-portknock
 Version: 5.0.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPL-2.0-or-later
 URL: https://github.com/IssabelFoundation/portknock
 Source0: issabel-%{modname}-%{version}.tar.gz
@@ -36,6 +36,11 @@ install -D -m 0755 udp-portknock %{buildroot}%{_sbindir}/udp-portknock
 %{_sbindir}/udp-portknock
 
 %changelog
+* Thu Nov 19 2026 Issabel modernization <noreply@localhost> - 5.0.0-2
+- PPP links (DLT_PPP): the IPv4 header is found after the 4-byte (HDLC
+  framing) or 2-byte PPP header of each frame; the fixed offset of 12 never
+  matched a knock.
+
 * Mon Nov 16 2026 Issabel modernization <noreply@localhost> - 5.0.0-1
 - Build on AlmaLinux 10 with the distribution hardening flags.
 - Packet parsing reads every header field only within the captured length
