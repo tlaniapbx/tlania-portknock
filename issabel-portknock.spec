@@ -37,15 +37,15 @@ install -D -m 0755 udp-portknock %{buildroot}%{_sbindir}/udp-portknock
 %{_sbindir}/udp-portknock
 
 %changelog
-* Thu Nov 19 2026 Issabel modernization <noreply@localhost> - 5.0.0-3
+* Thu Nov 19 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-3
 - License: GPL-3.0-or-later, like the other Issabel modules; LICENSE shipped.
 
-* Thu Nov 19 2026 Issabel modernization <noreply@localhost> - 5.0.0-2
+* Thu Nov 19 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-2
 - PPP links (DLT_PPP): the IPv4 header is found after the 4-byte (HDLC
   framing) or 2-byte PPP header of each frame; the fixed offset of 12 never
   matched a knock.
 
-* Mon Nov 16 2026 Issabel modernization <noreply@localhost> - 5.0.0-1
+* Mon Nov 16 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-1
 - Build on AlmaLinux 10 with the distribution hardening flags.
 - Packet parsing reads every header field only within the captured length
   (IHL, IP and UDP lengths in network byte order); only unfragmented IPv4
