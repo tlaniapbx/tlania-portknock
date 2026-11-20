@@ -22,18 +22,28 @@ concurrency:
 jobs:
   el10:
     runs-on: ubuntu-latest
-    container: almalinux:10
+    container:
+      image: almalinux:10
+      # some tests isolate root-only checks with unshare (user and mount
+      # namespaces), which the default container seccomp profile refuses
+      options: --privileged
     timeout-minutes: 45
     steps:
+      # without git in the image, checkout downloads a tarball with no .git
+      # and the tests that list files with git ls-files find nothing
+      - run: dnf -y -q install git
       - uses: actions/checkout@v4
       - name: Build RPM and run tests
         env:
           PHP_STREAM: ${{ inputs.php || 'remi-8.5' }}
         run: bash .github/ci/el10.sh
+      # build log and failing test output only (artifact storage is small)
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure()
         with:
-          name: el10-${{ inputs.php || 'remi-8.5' }}
-          path: ci-out/
+          name: el10-${{ inputs.php || 'remi-8.5' }}-logs
+          path: |
+            ci-out/
+            !ci-out/*.rpm
           retention-days: 7
           if-no-files-found: ignore

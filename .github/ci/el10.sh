@@ -34,7 +34,7 @@ case $PHP_STREAM in
 esac
 dnf -y -q install rpm-build rpmdevtools tar gzip findutils which diffutils file sudo \
     php-cli php-common php-xml php-mbstring php-pdo php-process php-intl php-gd php-mysqlnd \
-    php-sodium php-soap sqlite python3 || die "base packages"
+    php-sodium php-soap sqlite python3 perl-interpreter util-linux || die "base packages"
 deps=$(nocomment .github/ci/deps | xargs)
 [ -z "$deps" ] || dnf -y -q install $deps || die "deps: $deps"
 dnf -y -q builddep "$spec" || die "builddep $spec"
