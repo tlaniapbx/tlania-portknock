@@ -1,7 +1,7 @@
 #!/bin/sh
-# Runs the udp-portknock tests: the parser unit tests (under ASan/UBSan when
-# the compiler can link them) and the packaging checks. Build output goes to a
-# temporary directory outside the source tree.
+# Ejecuta las pruebas de udp-portknock: las pruebas unitarias del analizador (bajo ASan/UBSan cuando
+# el compilador puede enlazarlas) y las verificaciones de empaquetado. La salida de la compilación va a un
+# directorio temporal fuera del árbol de fuentes.
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)

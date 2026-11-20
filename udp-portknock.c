@@ -1,17 +1,17 @@
 /*
- * udp-portknock: single-packet port knocking listener for Issabel.
+ * udp-portknock: escucha de port knocking de un solo paquete para Issabel.
  *
- * Captures UDP packets sent to one port on one interface (libpcap), checks
- * that the payload is a well-formed knock ("username:base64payload") and runs
- * the validator program given with -s as
+ * Captura paquetes UDP enviados a un puerto de una interfaz (libpcap), verifica
+ * que la carga sea un knock bien formado ("username:base64payload") y ejecuta
+ * el programa validador dado con -s como
  *
  *     command interface source-ipv4 username base64payload
  *
- * with execv() (no shell). Decryption and authorization belong to the
- * validator. Every packet field is bounds-checked against the captured
- * length before it is read; only IPv4 is accepted. Knocks are rate limited
- * per source address and the number of concurrent validator children is
- * capped.
+ * con execv() (sin shell). El descifrado y la autorización corresponden al
+ * validador. Cada campo del paquete se verifica contra la longitud capturada
+ * antes de leerse; solo se acepta IPv4. Los knocks tienen límite de tasa
+ * por dirección de origen y el número de hijos validadores concurrentes está
+ * limitado.
  *
  * Usage: udp-portknock -i interface -p udp-port -s /path/to/validator [-P pidfile]
  */
@@ -44,28 +44,28 @@
 #define LOGFILE_PATH        "/var/log/udp-portknock.log"
 #define PIDFILE_DIR         "/run"
 
-/* Payload limits, the same ones the validator enforces */
+/* Límites de la carga, los mismos que aplica el validador */
 #define PK_USER_MAX         64
 #define PK_ENCODED_MIN      4
 #define PK_ENCODED_MAX      4096
 #define PK_PADDING_MAX      2
 
-/* Abuse limits */
-#define PK_RATE_SLOTS       64      /* sources remembered by the rate limiter */
-#define PK_RATE_INTERVAL_MS 1000    /* minimum interval between knocks of one source */
-#define PK_MAX_CHILDREN     8       /* concurrent validator processes */
-#define PK_DROP_REPORT_SECS 60      /* how often dropped knocks are summarized */
+/* Límites de abuso */
+#define PK_RATE_SLOTS       64      /* orígenes recordados por el limitador de tasa */
+#define PK_RATE_INTERVAL_MS 1000    /* intervalo mínimo entre knocks de un mismo origen */
+#define PK_MAX_CHILDREN     8       /* procesos validadores concurrentes */
+#define PK_DROP_REPORT_SECS 60      /* con qué frecuencia se resumen los knocks descartados */
 
 #define IPV4_MIN_HEADER     20
 #define UDP_HEADER          8
 
-/* Result of PortKnock_parse_packet() */
+/* Resultado de PortKnock_parse_packet() */
 enum {
 	PK_ACCEPT = 0,
-	PK_TRUNCATED,       /* captured data shorter than the headers or the IP length */
+	PK_TRUNCATED,       /* datos capturados más cortos que las cabeceras o la longitud IP */
 	PK_NOT_IPV4,
 	PK_BAD_IHL,
-	PK_BAD_LENGTH,      /* inconsistent IP or UDP length fields */
+	PK_BAD_LENGTH,      /* campos de longitud IP o UDP inconsistentes */
 	PK_FRAGMENT,
 	PK_NOT_UDP,
 	PK_WRONG_PORT,
@@ -110,9 +110,9 @@ static int is_base64_char(unsigned char c)
 		(c >= '0' && c <= '9') || c == '+' || c == '/';
 }
 
-/* A valid payload is a nonempty username (A-Z a-z 0-9 _ @ .), a colon and a
- * base64 string (A-Z a-z 0-9 + /, then at most two '='), nothing else.
- * Returns 1 and fills user/encoded on success, 0 otherwise. */
+/* Una carga válida es un nombre de usuario no vacío (A-Z a-z 0-9 _ @ .), dos puntos y una
+ * cadena base64 (A-Z a-z 0-9 + /, luego como máximo dos '='), nada más.
+ * Devuelve 1 y rellena user/encoded si tiene éxito, 0 en caso contrario. */
 int PortKnock_parse_payload(const unsigned char *data, size_t length, PortKnockKnock *k)
 {
 	size_t i = 0, user_len, start, b64_len, pad_len;
@@ -139,9 +139,9 @@ int PortKnock_parse_payload(const unsigned char *data, size_t length, PortKnockK
 	return 1;
 }
 
-/* DLT_PPP: offset of the IPv4 header after the PPP header, which is 4 bytes
- * with HDLC-like framing (ff 03 00 21) and 2 without it (00 21), or
- * PK_NO_OFFSET when the frame does not carry IPv4. */
+/* DLT_PPP: desplazamiento de la cabecera IPv4 tras la cabecera PPP, que son 4 bytes
+ * con encuadre tipo HDLC (ff 03 00 21) y 2 sin él (00 21), o
+ * PK_NO_OFFSET cuando la trama no transporta IPv4. */
 size_t PortKnock_ppp_offset(const unsigned char *pkt, size_t caplen)
 {
 	if (caplen >= 4 && pkt[0] == 0xff && pkt[1] == 0x03)
@@ -150,9 +150,9 @@ size_t PortKnock_ppp_offset(const unsigned char *pkt, size_t caplen)
 	return PK_NO_OFFSET;
 }
 
-/* Parses one captured frame whose IPv4 header starts at ip_offset. Every
- * header field is read only after checking that it lies within caplen.
- * Returns PK_ACCEPT and fills *k for a well-formed knock to udp_port. */
+/* Analiza una trama capturada cuya cabecera IPv4 empieza en ip_offset. Cada
+ * campo de cabecera se lee solo tras comprobar que está dentro de caplen.
+ * Devuelve PK_ACCEPT y rellena *k para un knock bien formado hacia udp_port. */
 int PortKnock_parse_packet(const unsigned char *pkt, size_t caplen,
 	size_t ip_offset, uint16_t udp_port, PortKnockKnock *k)
 {
@@ -168,12 +168,12 @@ int PortKnock_parse_packet(const unsigned char *pkt, size_t caplen,
 	if (ihl < IPV4_MIN_HEADER) return PK_BAD_IHL;
 	if (avail < ihl + UDP_HEADER) return PK_TRUNCATED;
 
-	/* The frame may carry link-layer padding: trust the IP total length,
-	 * but only when it lies within the captured data */
+	/* La trama puede llevar relleno de la capa de enlace: confiar en la longitud total IP,
+	 * pero solo cuando está dentro de los datos capturados */
 	ip_len = get_be16(ip + 2);
 	if (ip_len < ihl + UDP_HEADER) return PK_BAD_LENGTH;
 	if (ip_len > avail) return PK_TRUNCATED;
-	if (get_be16(ip + 6) & 0x3fff) return PK_FRAGMENT;	/* MF flag or fragment offset */
+	if (get_be16(ip + 6) & 0x3fff) return PK_FRAGMENT;	/* bandera MF o desplazamiento de fragmento */
 	if (ip[9] != IPPROTO_UDP) return PK_NOT_UDP;
 
 	udp = ip + ihl;
@@ -187,11 +187,11 @@ int PortKnock_parse_packet(const unsigned char *pkt, size_t caplen,
 	return PK_ACCEPT;
 }
 
-/* Per-source rate limit over a small fixed table. Returns 1 when a knock
- * from addr (network order) at now_ms may be processed, 0 when the same
- * source knocked less than PK_RATE_INTERVAL_MS ago. A dropped knock does not
- * extend the interval. When the table is full the least recent source is
- * forgotten. */
+/* Límite de tasa por origen sobre una tabla fija pequeña. Devuelve 1 cuando un knock
+ * de addr (orden de red) en now_ms puede procesarse, 0 cuando el mismo
+ * origen hizo knock hace menos de PK_RATE_INTERVAL_MS. Un knock descartado no
+ * extiende el intervalo. Cuando la tabla está llena, el origen menos reciente se
+ * olvida. */
 int PortKnock_rate_allow(PortKnockRateSlot *table, size_t slots, uint32_t addr, uint64_t now_ms)
 {
 	size_t i, victim = 0;
@@ -220,7 +220,7 @@ int PortKnock_rate_allow(PortKnockRateSlot *table, size_t slots, uint32_t addr, 
 
 typedef struct
 {
-	/* Command-line options */
+	/* Opciones de la línea de comandos */
 	char * net_interface;
 	char * command;
 	char * pidfile;
@@ -229,7 +229,7 @@ typedef struct
 	FILE * logfile;
 	pcap_t * pcap_handle;
 	unsigned int ip_offset;
-	int ppp;		/* DLT_PPP: the offset depends on the framing of each frame */
+	int ppp;		/* DLT_PPP: el desplazamiento depende del encuadre de cada trama */
 	int pidfile_written;
 
 	PortKnockRateSlot rate[PK_RATE_SLOTS];
@@ -255,7 +255,7 @@ static void install_signal(int sig, void (*handler)(int))
 	memset(&sa, 0, sizeof(sa));
 	sa.sa_handler = handler;
 	sigemptyset(&sa.sa_mask);
-	sa.sa_flags = 0;	/* no SA_RESTART: select() must return on signals */
+	sa.sa_flags = 0;	/* sin SA_RESTART: select() debe retornar ante señales */
 	sigaction(sig, &sa, NULL);
 }
 
@@ -380,7 +380,7 @@ static int PortKnock_open_log(PortKnock * pk)
 	return 1;
 }
 
-/* Sends stdout/stderr (and so the validator output) to the log file */
+/* Envía stdout/stderr (y con ello la salida del validador) al archivo de registro */
 static void PortKnock_redirect_output(PortKnock * pk)
 {
 	int handle = fileno(pk->logfile);
@@ -417,8 +417,8 @@ static int PortKnock_setup(PortKnock * pk)
 		fprintf(stderr, "FATAL: unable to listen to interface %s - %s\n", pk->net_interface, errbuf);
 		return 0;
 	}
-	/* Immediate mode: with TPACKET_V3 and no timeout, libpcap would hold
-	 * single knock packets until a whole buffer block fills up */
+	/* Modo inmediato: con TPACKET_V3 y sin tiempo de espera, libpcap retendría
+	 * los paquetes de knock individuales hasta que se llene un bloque de búfer completo */
 	if (pcap_set_snaplen(pk->pcap_handle, 65535) != 0 ||
 		pcap_set_promisc(pk->pcap_handle, 0) != 0 ||
 		pcap_set_immediate_mode(pk->pcap_handle, 1) != 0) {
@@ -452,10 +452,10 @@ static int PortKnock_setup(PortKnock * pk)
 		fprintf(stderr, "FATAL: interface %s has no selectable descriptor\n", pk->net_interface);
 		return 0;
 	}
-	/* The validator must not inherit the capture socket */
+	/* El validador no debe heredar el socket de captura */
 	fcntl(fd, F_SETFD, fcntl(fd, F_GETFD) | FD_CLOEXEC);
 
-	/* Offset at which the IP header starts */
+	/* Desplazamiento en el que empieza la cabecera IP */
 	switch ((datalink = pcap_datalink(pk->pcap_handle))) {
 	case DLT_EN10MB:
 		pk->ip_offset = 14;
@@ -524,7 +524,7 @@ static void PortKnock_spawn(PortKnock * pk, const PortKnockKnock * k)
 		pk->dropped_fork++;
 		logprintf(pk->logfile, "ERR: failed to fork() for handler command - %s\n", strerror(errno));
 	} else if (child_pid == 0) {
-		/* Handlers revert to default on exec; restore them before it anyway */
+		/* Los manejadores vuelven al valor por defecto en exec; restaurarlos antes de todos modos */
 		install_signal(SIGTERM, SIG_DFL);
 		install_signal(SIGQUIT, SIG_DFL);
 		install_signal(SIGINT,  SIG_DFL);
@@ -577,7 +577,7 @@ static int PortKnock_run(PortKnock * pk)
 		int ret;
 
 		if (got_signal == SIGHUP) {
-			/* logrotate asks to close and reopen the log file */
+			/* logrotate pide cerrar y reabrir el archivo de registro */
 			logprintf(pk->logfile, "SIGHUP received, closing and reopening logfile...\n");
 			fclose(pk->logfile);
 			pk->logfile = NULL;
@@ -629,7 +629,7 @@ int main(int argc, char * argv[])
 	PortKnock * pk;
 	int status;
 
-	/* Check that program runs as root, required for libpcap */
+	/* Verificar que el programa se ejecuta como root, requerido por libpcap */
 	if (getuid() != 0) {
 		fprintf(stderr, "%s: interface listening requires root privileges.\n", argv[0]);
 		return 1;
@@ -667,7 +667,7 @@ int main(int argc, char * argv[])
 		snprintf(pk->pidfile, len, PIDFILE_DIR "/udp-portknock-%s.pid", pk->net_interface);
 	}
 
-	/* Errors up to here reach the caller's stderr and exit status */
+	/* Los errores hasta aquí llegan al stderr y al estado de salida del llamador */
 	if (!PortKnock_open_log(pk)) {
 		fprintf(stderr, "%s: unable to open %s - %s\n", argv[0], LOGFILE_PATH, strerror(errno));
 		PortKnock_delete(pk);
@@ -678,7 +678,7 @@ int main(int argc, char * argv[])
 		return 1;
 	}
 
-	/* Become a daemon */
+	/* Convertirse en demonio */
 	if (daemon(0, 0) < 0) {
 		fprintf(stderr, "%s: failed to daemonize.\n", argv[0]);
 		PortKnock_delete(pk);

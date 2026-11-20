@@ -1,6 +1,6 @@
 #!/bin/sh
-# Static checks of the RPM spec and the Makefile: hardening flags reach the
-# compiler, build dependencies are declared, no file dependencies.
+# Verificaciones estáticas del spec RPM y del Makefile: las banderas de endurecimiento llegan al
+# compilador, las dependencias de compilación están declaradas, sin dependencias de archivos.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
@@ -26,7 +26,7 @@ if ls "$root"/LICENSE* "$root"/COPYING* >/dev/null 2>&1; then
 fi
 check "no mcrypt sample client" "! grep -rqs mcrypt_ '$root/client'"
 
-# The Makefile must honour the flags given on the command line
+# El Makefile debe respetar las banderas dadas en la línea de comandos
 out=$(make -s -n -C "$root" -B udp-portknock CC=cc CFLAGS=-DCHECK_CFLAGS LDFLAGS=-DCHECK_LDFLAGS LDLIBS=-lcheck_ldlibs)
 check "Makefile passes CFLAGS" "echo '$out' | grep -q -- -DCHECK_CFLAGS"
 check "Makefile passes LDFLAGS" "echo '$out' | grep -q -- -DCHECK_LDFLAGS"

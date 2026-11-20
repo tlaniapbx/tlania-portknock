@@ -1,4 +1,4 @@
-# Packaging passes the distribution flags on the command line, e.g.
+# El empaquetado pasa las banderas de la distribución en la línea de comandos, p. ej.
 #   make CFLAGS="%{optflags}" LDFLAGS="%{build_ldflags}" LDLIBS=-lpcap
 CC ?= gcc
 CFLAGS ?= -O2 -g -Wall -Wextra

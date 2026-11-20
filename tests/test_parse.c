@@ -1,8 +1,8 @@
 /*
- * Unit tests for the udp-portknock packet parser and rate limiter. The daemon
- * source is included with UNIT_TEST defined, which leaves out main() and the
- * libpcap code. Every frame is copied into a buffer of exactly its captured
- * length so AddressSanitizer catches any read past caplen.
+ * Pruebas unitarias del analizador de paquetes y del limitador de tasa de udp-portknock. El código
+ * fuente del demonio se incluye con UNIT_TEST definido, lo que deja fuera main() y el
+ * código de libpcap. Cada trama se copia en un búfer de exactamente su longitud capturada
+ * para que AddressSanitizer detecte cualquier lectura más allá de caplen.
  */
 #define UNIT_TEST
 #include "../udp-portknock.c"
@@ -18,8 +18,8 @@ static int checks = 0;
 	if (!(cond)) { failures++; fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, msg); } \
 } while (0)
 
-/* Builds Ethernet + IPv4 (ihl_words * 4 bytes) + UDP + payload into buf.
- * Returns the frame length. */
+/* Construye Ethernet + IPv4 (ihl_words * 4 bytes) + UDP + carga en buf.
+ * Devuelve la longitud de la trama. */
 static size_t build_frame(unsigned char *buf, size_t bufsize, unsigned ihl_words,
 	unsigned char proto, uint16_t dport, const char *payload, size_t padding)
 {
@@ -44,7 +44,7 @@ static size_t build_frame(unsigned char *buf, size_t bufsize, unsigned ihl_words
 	return total;
 }
 
-/* Runs the parser on a heap copy of exactly caplen bytes */
+/* Ejecuta el analizador sobre una copia en el heap de exactamente caplen bytes */
 static int parse(const unsigned char *frame, size_t caplen, PortKnockKnock *k)
 {
 	unsigned char *copy = malloc(caplen ? caplen : 1);
@@ -64,7 +64,7 @@ static void test_packets(void)
 	size_t n;
 	char ip[INET_ADDRSTRLEN];
 
-	/* valid knock */
+	/* knock válido */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin:QUJDREVGR0g=", 0);
 	memset(&k, 0, sizeof(k));
 	CHECK(parse(f, n, &k) == PK_ACCEPT, "valid knock accepted");
@@ -73,16 +73,16 @@ static void test_packets(void)
 	inet_ntop(AF_INET, &k.src, ip, sizeof(ip));
 	CHECK(strcmp(ip, "192.0.2.10") == 0, "source address extracted");
 
-	/* valid knock with Ethernet padding after the IP datagram */
+	/* knock válido con relleno Ethernet tras el datagrama IP */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin:QUJD", 18);
 	CHECK(parse(f, n, &k) == PK_ACCEPT, "link-layer padding ignored (lengths in network order)");
 
-	/* valid knock with IP options (IHL 6) */
+	/* knock válido con opciones IP (IHL 6) */
 	n = build_frame(f, sizeof(f), 6, IPPROTO_UDP, PORT, "a.b@c_d:QUJD", 0);
 	CHECK(parse(f, n, &k) == PK_ACCEPT, "IP options honoured through IHL");
 	CHECK(strcmp(k.user, "a.b@c_d") == 0, "username after IP options");
 
-	/* truncated captures: every prefix of a valid frame is rejected */
+	/* capturas truncadas: todo prefijo de una trama válida se rechaza */
 	n = build_frame(f, sizeof(f), 6, IPPROTO_UDP, PORT, "admin:QUJDREVGR0g=", 0);
 	{
 		size_t cut;
@@ -101,28 +101,28 @@ static void test_packets(void)
 	f[ETH] = 0x60;
 	CHECK(parse(f, n, &k) == PK_NOT_IPV4, "IPv6 rejected");
 
-	/* bad IHL */
+	/* IHL incorrecto */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin:QUJD", 0);
 	f[ETH] = 0x44;
 	CHECK(parse(f, n, &k) == PK_BAD_IHL, "IHL below 5 rejected");
 	f[ETH] = 0x4f;
 	CHECK(parse(f, n, &k) == PK_TRUNCATED, "IHL beyond the captured data rejected");
 
-	/* IP total length larger than the capture, or smaller than the headers */
+	/* longitud total IP mayor que la captura, o menor que las cabeceras */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin:QUJD", 0);
 	f[ETH + 2] = 0xff; f[ETH + 3] = 0xff;
 	CHECK(parse(f, n, &k) == PK_TRUNCATED, "IP length beyond capture rejected");
 	f[ETH + 2] = 0; f[ETH + 3] = 20;
 	CHECK(parse(f, n, &k) == PK_BAD_LENGTH, "IP length without UDP header rejected");
 
-	/* UDP length inconsistent */
+	/* longitud UDP inconsistente */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin:QUJD", 0);
 	f[ETH + 20 + 4] = 0; f[ETH + 20 + 5] = 4;
 	CHECK(parse(f, n, &k) == PK_BAD_LENGTH, "UDP length below 8 rejected");
 	f[ETH + 20 + 4] = 0x10; f[ETH + 20 + 5] = 0;
 	CHECK(parse(f, n, &k) == PK_BAD_LENGTH, "UDP length beyond IP datagram rejected");
 
-	/* fragments */
+	/* fragmentos */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin:QUJD", 0);
 	f[ETH + 6] = 0x20;
 	CHECK(parse(f, n, &k) == PK_FRAGMENT, "first fragment (MF) rejected");
@@ -131,13 +131,13 @@ static void test_packets(void)
 	f[ETH + 6] = 0x40; f[ETH + 7] = 0x00;
 	CHECK(parse(f, n, &k) == PK_ACCEPT, "DF flag allowed");
 
-	/* protocol and port */
+	/* protocolo y puerto */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_TCP, PORT, "admin:QUJD", 0);
 	CHECK(parse(f, n, &k) == PK_NOT_UDP, "TCP rejected");
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT + 1, "admin:QUJD", 0);
 	CHECK(parse(f, n, &k) == PK_WRONG_PORT, "other UDP port rejected");
 
-	/* payloads */
+	/* cargas */
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "", 0);
 	CHECK(parse(f, n, &k) == PK_BAD_PAYLOAD, "empty payload rejected");
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin", 0);
@@ -155,7 +155,7 @@ static void test_packets(void)
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, "admin:QU;D", 0);
 	CHECK(parse(f, n, &k) == PK_BAD_PAYLOAD, "invalid base64 character rejected");
 
-	/* username length limit */
+	/* límite de longitud del nombre de usuario */
 	memset(big, 'u', 64); strcpy(big + 64, ":QUJD");
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, big, 0);
 	CHECK(parse(f, n, &k) == PK_ACCEPT, "64-character username accepted");
@@ -163,7 +163,7 @@ static void test_packets(void)
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, big, 0);
 	CHECK(parse(f, n, &k) == PK_BAD_PAYLOAD, "65-character username rejected");
 
-	/* oversized base64 payload */
+	/* carga base64 de tamaño excesivo */
 	strcpy(big, "admin:"); memset(big + 6, 'A', 4096); strcpy(big + 6 + 4096, "==");
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, big, 0);
 	CHECK(parse(f, n, &k) == PK_ACCEPT, "4096 base64 characters plus padding accepted");
@@ -175,7 +175,7 @@ static void test_packets(void)
 	n = build_frame(f, sizeof(f), 5, IPPROTO_UDP, PORT, big, 0);
 	CHECK(parse(f, n, &k) == PK_BAD_PAYLOAD, "oversized payload rejected");
 
-	/* non-Ethernet offset larger than the capture */
+	/* desplazamiento no Ethernet mayor que la captura */
 	CHECK(PortKnock_parse_packet(f, 10, 22, PORT, &k) == PK_TRUNCATED, "IP offset beyond capture rejected");
 }
 
@@ -192,14 +192,14 @@ static void test_rate_limit(void)
 	CHECK(PortKnock_rate_allow(t, 4, a, 10999) == 0, "dropped knock does not extend the interval");
 	CHECK(PortKnock_rate_allow(t, 4, a, 11000) == 1, "knock after 1 s allowed");
 
-	/* table full: the least recent source is evicted, never a crash */
+	/* tabla llena: el origen menos reciente se desaloja, nunca un fallo */
 	for (i = 0; i < 10; i++)
 		CHECK(PortKnock_rate_allow(t, 4, htonl(0x0a000000 + i), 20000 + i) == 1, "new sources allowed when table is full");
 	CHECK(PortKnock_rate_allow(t, 4, htonl(0x0a000009), 20500) == 0, "recent source still limited");
 }
 
-/* DLT_PPP: the IPv4 header follows a 4-byte HDLC-framed PPP header
- * (ff 03 00 21) or a 2-byte one (00 21); udp-portknock used 12 */
+/* DLT_PPP: la cabecera IPv4 sigue a una cabecera PPP de 4 bytes con encuadre HDLC
+ * (ff 03 00 21) o a una de 2 bytes (00 21); udp-portknock usaba 12 */
 static void test_ppp(void)
 {
 	unsigned char eth[256], ppp[256];
@@ -219,7 +219,7 @@ static void test_ppp(void)
 	CHECK(PortKnock_parse_packet(ppp, 2 + iplen, PortKnock_ppp_offset(ppp, 2 + iplen), PORT, &k) == PK_ACCEPT,
 		"knock over PPP (no framing) accepted");
 
-	ppp[0] = 0xff; ppp[1] = 0x03; ppp[2] = 0x80; ppp[3] = 0x21;	/* IPCP, not IPv4 */
+	ppp[0] = 0xff; ppp[1] = 0x03; ppp[2] = 0x80; ppp[3] = 0x21;	/* IPCP, no IPv4 */
 	CHECK(PortKnock_ppp_offset(ppp, 4 + iplen) == PK_NO_OFFSET, "PPP control protocol frame ignored");
 	CHECK(PortKnock_ppp_offset(ppp, 1) == PK_NO_OFFSET, "truncated PPP header ignored");
 }
