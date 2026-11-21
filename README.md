@@ -13,7 +13,7 @@ Usa como núcleo el software de PBX de código abierto [Asterisk©](http://www.a
 Port Knock
 ----
 
-Demonio de port knocking de Issabel (`/usr/sbin/udp-portknock`, paquete `issabel-portknock`).
+Demonio de port knocking de Tlania (`/usr/sbin/udp-portknock`, paquete `tlania-portknock`).
 
     udp-portknock -i interfaz -p puerto-udp -s /ruta/al/validador [-P archivo-pid]
 
@@ -24,9 +24,9 @@ validador, sin shell, así:
 
     validador interfaz ipv4-origen usuario cargabase64
 
-Descifrar y autorizar es tarea del validador. En Issabel, la unidad `issabel-portknock.service`
-de `issabel-security` arranca un proceso por cada interfaz protegida con
-`/usr/bin/issabel-portknock-validate`. El cliente de ejemplo está en `issabel-security`
+Descifrar y autorizar es tarea del validador. En Tlania, la unidad `tlania-portknock.service`
+de `tlania-security` arranca un proceso por cada interfaz protegida con
+`/usr/bin/tlania-portknock-validate`. El cliente de ejemplo está en `tlania-security`
 (`/usr/src/portknock-client-sample/portknock-client.go`).
 
 Modernización (rama `modernization`)
@@ -71,7 +71,7 @@ GPLv2 or Later
 >along with this program; if not, write to the Free Software
 >Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 - Enlaces PPP (`DLT_PPP`): la cabecera IPv4 se busca después de la cabecera PPP de cada paquete (4 bytes con encuadre HDLC, 2 sin él); el desplazamiento fijo de 12 nunca reconocía un golpe.
-- Licencia: GPL-3.0-or-later, como el resto de los módulos de Issabel (upstream solo declaraba "GPL" sin versión); el paquete instala `LICENSE`.
+- Licencia: GPL-3.0-or-later, como el resto de los módulos de Tlania (upstream solo declaraba "GPL" sin versión); el paquete instala `LICENSE`.
 
 Créditos y licencia
 ----

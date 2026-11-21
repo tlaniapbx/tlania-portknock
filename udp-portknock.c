@@ -1,5 +1,5 @@
 /*
- * udp-portknock: escucha de port knocking de un solo paquete para Issabel.
+ * udp-portknock: escucha de port knocking de un solo paquete para Tlania.
  *
  * Captura paquetes UDP enviados a un puerto de una interfaz (libpcap), verifica
  * que la carga sea un knock bien formado ("username:base64payload") y ejecuta

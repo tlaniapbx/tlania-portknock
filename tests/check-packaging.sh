@@ -4,7 +4,7 @@
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-spec="$root/issabel-portknock.spec"
+spec="$root/tlania-portknock.spec"
 fail=0
 
 check() {

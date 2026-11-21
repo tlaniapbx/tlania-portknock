@@ -1,12 +1,12 @@
 %define modname portknock
 
-Summary: Single-packet port-knocking utility for Issabel
-Name: issabel-portknock
+Summary: Single-packet port-knocking utility for Tlania
+Name: tlania-portknock
 Version: 5.0.0
 Release: 4%{?dist}
 License: GPL-3.0-or-later
 URL: https://github.com/IssabelFoundation/portknock
-Source0: issabel-%{modname}-%{version}.tar.gz
+Source0: tlania-%{modname}-%{version}.tar.gz
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: libpcap-devel
@@ -15,7 +15,7 @@ Obsoletes: elastix-portknock
 
 %description
 This is a simple program to implement a single-packet authentication system for
-Issabel on selected network interfaces. This program only verifies that the 
+Tlania on selected network interfaces. This program only verifies that the 
 payload is a well-formed port knocking packet. The actual decryption is 
 delegated to the helper program specified in the command line.
 
