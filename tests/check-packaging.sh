@@ -24,6 +24,14 @@ check "version and changelog agree" \
 if ls "$root"/LICENSE* "$root"/COPYING* >/dev/null 2>&1; then
     check "license file shipped with %license" "grep -Eq '^%license ' '$spec'"
 fi
+# D5: el paquete reemplaza a issabel-portknock en la actualización
+check "Obsoletes issabel-portknock < %{version}-%{release}" "grep -Eqx 'Obsoletes:[[:space:]]*issabel-portknock < %\\{version\\}-%\\{release\\}' '$spec'"
+check "Provides issabel-portknock = %{version}-%{release}" "grep -Eqx 'Provides:[[:space:]]*issabel-portknock = %\\{version\\}-%\\{release\\}' '$spec'"
+check "keeps Obsoletes elastix-portknock" "grep -Eqx 'Obsoletes:[[:space:]]*elastix-portknock' '$spec'"
+check "Release 5" "grep -Eqx 'Release:[[:space:]]*5%\\{\\?dist\\}' '$spec'"
+check "rename changelog entry" "grep -Fqx -- '- Renamed from issabel-portknock; part of Tlania 1.0.' '$spec'"
+check "URL is the Tlania repository" "grep -qx 'URL: https://github.com/tlaniapbx/tlania-distro' '$spec'"
+check "no Packager field (Tlania builds it)" "! grep -q '^Packager:' '$spec'"
 check "no mcrypt sample client" "! grep -rqs mcrypt_ '$root/client'"
 
 # El Makefile debe respetar las banderas dadas en la línea de comandos

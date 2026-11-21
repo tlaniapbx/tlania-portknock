@@ -3,15 +3,17 @@
 Summary: Single-packet port-knocking utility for Tlania
 Name: tlania-portknock
 Version: 5.0.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPL-3.0-or-later
-URL: https://github.com/IssabelFoundation/portknock
+URL: https://github.com/tlaniapbx/tlania-distro
 Source0: tlania-%{modname}-%{version}.tar.gz
 BuildRequires: gcc
 BuildRequires: make
 BuildRequires: libpcap-devel
-Packager: Issabel Foundation
 Obsoletes: elastix-portknock
+# D5: reemplaza al paquete issabel-portknock en la actualización
+Obsoletes: issabel-portknock < %{version}-%{release}
+Provides: issabel-portknock = %{version}-%{release}
 
 %description
 This is a simple program to implement a single-packet authentication system for
@@ -37,6 +39,9 @@ install -D -m 0755 udp-portknock %{buildroot}%{_sbindir}/udp-portknock
 %{_sbindir}/udp-portknock
 
 %changelog
+* Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-5
+- Renamed from issabel-portknock; part of Tlania 1.0.
+
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-4
 - License tag in SPDX form (GPL-3.0-or-later), matching the license texts and source headers.
 
