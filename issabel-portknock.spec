@@ -3,7 +3,7 @@
 Summary: Single-packet port-knocking utility for Issabel
 Name: issabel-portknock
 Version: 5.0.0
-Release: 3%{?dist}
+Release: 4%{?dist}
 License: GPL-3.0-or-later
 URL: https://github.com/IssabelFoundation/portknock
 Source0: issabel-%{modname}-%{version}.tar.gz
@@ -37,6 +37,9 @@ install -D -m 0755 udp-portknock %{buildroot}%{_sbindir}/udp-portknock
 %{_sbindir}/udp-portknock
 
 %changelog
+* Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-4
+- License tag in SPDX form (GPL-3.0-or-later), matching the license texts and source headers.
+
 * Thu Nov 19 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-3
 - License: GPL-3.0-or-later, like the other Issabel modules; LICENSE shipped.
 
