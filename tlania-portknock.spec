@@ -40,7 +40,7 @@ install -D -m 0755 udp-portknock %{buildroot}%{_sbindir}/udp-portknock
 
 %changelog
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-5
-- Renamed from issabel-portknock; part of Tlania 1.0.
+- Renamed from issabel-portknock; part of Tlania 0.1.0 alpha.
 
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 5.0.0-4
 - License tag in SPDX form (GPL-3.0-or-later), matching the license texts and source headers.

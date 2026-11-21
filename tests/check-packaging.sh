@@ -29,7 +29,7 @@ check "Obsoletes issabel-portknock < %{version}-%{release}" "grep -Eqx 'Obsolete
 check "Provides issabel-portknock = %{version}-%{release}" "grep -Eqx 'Provides:[[:space:]]*issabel-portknock = %\\{version\\}-%\\{release\\}' '$spec'"
 check "keeps Obsoletes elastix-portknock" "grep -Eqx 'Obsoletes:[[:space:]]*elastix-portknock' '$spec'"
 check "Release 5" "grep -Eqx 'Release:[[:space:]]*5%\\{\\?dist\\}' '$spec'"
-check "rename changelog entry" "grep -Eqx -- '- Renamed from [a-z]+-portknock; part of Tlania 1\\.0\\.' '$spec'"
+check "rename changelog entry" "grep -Eqx -- '- Renamed from [a-z]+-portknock; part of Tlania 0\\.1\\.0 alpha\\.' '$spec'"
 check "URL is the Tlania repository" "grep -qx 'URL: https://github.com/tlaniapbx/tlania-distro' '$spec'"
 check "no Packager field (Tlania builds it)" "! grep -q '^Packager:' '$spec'"
 check "no mcrypt sample client" "! grep -rqs mcrypt_ '$root/client'"
