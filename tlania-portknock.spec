@@ -11,7 +11,7 @@ BuildRequires: gcc
 BuildRequires: make
 BuildRequires: libpcap-devel
 Obsoletes: elastix-portknock
-# D5: reemplaza al paquete issabel-portknock en la actualización
+# D5: ruta de actualización desde el paquete con el nombre anterior
 Obsoletes: issabel-portknock < %{version}-%{release}
 Provides: issabel-portknock = %{version}-%{release}
 
