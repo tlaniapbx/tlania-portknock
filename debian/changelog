@@ -1,0 +1,11 @@
+tlania-portknock (5.0.0.6) trixie; urgency=medium
+
+  * First Debian package (Phase 15, T15.4e). Version 5.0.0.6 continues the
+    RPM numbering (last RPM: 5.0.0-5, decision D24).
+  * udp-portknock is built by dh_auto_build through the existing Makefile
+    with the dpkg-buildflags hardening flags and no CPU-specific code; the
+    parser tests of the old %check (tests/run-tests.sh) run in
+    dh_auto_test.
+  * Manual page udp-portknock(8) added.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 12:00:00 +0000

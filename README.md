@@ -49,8 +49,30 @@ recomienda e incluye la unidad systemd y el validador) y `packetbl`.
   reabre) y guarda su PID en `/run/udp-portknock-<interfaz>.pid` (o en `-P`).
 
 **Pruebas:** `make test` (equivale a `tests/run-tests.sh`): pruebas unitarias del analizador
-(con ASan/UBSan cuando están disponibles) y comprobaciones del empaquetado. La capa de docker
+(con ASan/UBSan cuando están disponibles). La capa de docker
 `securitymodule` compila e instala este RPM junto con `security` para probar un toque real.
+
+Paquete Debian (rama `debian13`)
+----
+
+En Debian 13 el componente se publica como el paquete `tlania-portknock` (`amd64`, versión
+`5.0.0.6`, que continúa la numeración del RPM 5.0.0-5). El directorio `debian/` vive junto al
+código (formato `3.0 (native)`). `dh_auto_build` usa el `Makefile` con las banderas de
+endurecimiento de `dpkg-buildflags`, sin código específico de CPU (base x86-64), y
+`dh_auto_test` ejecuta `tests/run-tests.sh` (las pruebas del antiguo `%check`). Incluye la página
+de manual `udp-portknock(8)`. La unidad `tlania-portknock.service` y el validador vienen en
+`tlania-security`.
+
+Construcción e instalación:
+
+    sudo apt-get build-dep ./
+    dpkg-buildpackage -us -uc -b
+    sudo apt-get install ../tlania-portknock_5.0.0.6_amd64.deb
+
+**Pruebas de empaquetado:** `TLANIA_DEB_DIR=.. bash tests/check-packaging.sh` revisa el `.deb`
+construido (campos de control, contenido, endurecimiento del binario) y que el `Makefile` respete
+las banderas. La CI (`.github/workflows/deb13.yml`) construye, pasa lintian, instala y corre las
+pruebas en `debian:13`.
 
 License
 ----

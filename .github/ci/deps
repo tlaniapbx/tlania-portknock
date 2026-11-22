@@ -1,0 +1,5 @@
+shellcheck      # tests/check-packaging.sh (maintainer scripts, if any)
+binutils        # tests/check-packaging.sh (readelf/nm on udp-portknock)
+make            # tests/check-packaging.sh (make -n on the Makefile)
+gcc             # tests/run-tests.sh (parser unit tests)
+libpcap-dev     # build of udp-portknock (also in Build-Depends)

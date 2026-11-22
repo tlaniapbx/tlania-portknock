@@ -1,6 +1,6 @@
 #!/bin/sh
-# Ejecuta las pruebas de udp-portknock: las pruebas unitarias del analizador (bajo ASan/UBSan cuando
-# el compilador puede enlazarlas) y las verificaciones de empaquetado. La salida de la compilación va a un
+# Ejecuta las pruebas unitarias del analizador de udp-portknock (bajo ASan/UBSan cuando
+# el compilador puede enlazarlas); debian/rules las corre en dh_auto_test. La salida de la compilación va a un
 # directorio temporal fuera del árbol de fuentes.
 set -eu
 
@@ -23,4 +23,4 @@ fi
 $CC $warn $flags -o "$work/test_parse" "$here/test_parse.c"
 "$work/test_parse"
 
-"$here/check-packaging.sh"
+# tests/check-packaging.sh inspects the built .deb: it runs in CI after the build, not here

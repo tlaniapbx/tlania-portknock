@@ -1,0 +1,45 @@
+.TH UDP-PORTKNOCK 8 "2026-11-22" "tlania-portknock" "System Administration"
+.SH NAME
+udp-portknock \- single-packet port-knocking listener
+.SH SYNOPSIS
+.B udp-portknock
+.B \-i
+.I interface
+.B \-p
+.I udp-port
+.B \-s
+.I /path/to/validator
+.RB [ \-P
+.IR pidfile ]
+.SH DESCRIPTION
+.B udp-portknock
+captures with libpcap the IPv4 UDP packets sent to
+.I udp-port
+on
+.IR interface ,
+checks that the payload is a well-formed knock
+.RI ( username : base64payload )
+and runs the validator with
+.BR execv (3)
+(no shell) as
+.IP
+.I validator interface source-ipv4 username base64payload
+.PP
+Decryption and authorization belong to the validator. Knocks are rate limited per
+source address and the number of concurrent validator processes is bounded.
+The program must run as root (packet capture).
+.SH OPTIONS
+.TP
+.BI \-i " interface"
+network interface to listen on.
+.TP
+.BI \-p " udp-port"
+UDP destination port of the knock packets.
+.TP
+.BI \-s " /path/to/validator"
+absolute path of the executable run for every well-formed knock.
+.TP
+.BI \-P " pidfile"
+write the process id to this file.
+.SH SEE ALSO
+The tlania-portknock.service unit of tlania-security runs this program.

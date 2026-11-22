@@ -1,0 +1,25 @@
+Source: tlania-portknock
+Section: admin
+Priority: optional
+Maintainer: Evert Daniel Romero Garrido <taniapbx@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               libpcap-dev
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/tlaniapbx/tlania-portknock
+Vcs-Browser: https://github.com/tlaniapbx/tlania-portknock
+Vcs-Git: https://github.com/tlaniapbx/tlania-portknock.git -b debian13
+
+Package: tlania-portknock
+Architecture: amd64
+Depends: ${misc:Depends},
+         ${shlibs:Depends}
+Description: single-packet port-knocking listener of the Tlania PBX distribution
+ udp-portknock listens with libpcap for UDP packets sent to one port of a
+ network interface, checks that the payload is a well-formed knock
+ ("username:base64payload") and runs the validator program given on the
+ command line with the interface, source address, user name and payload.
+ .
+ Decryption and authorization belong to the validator; the Tlania firewall
+ (tlania-security) ships the validator and the tlania-portknock.service
+ unit that runs this listener.
