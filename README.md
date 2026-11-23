@@ -91,6 +91,9 @@ licencia que conservaba este repositorio (GPLv2 o posterior):
 >along with this program; if not, write to the Free Software
 >Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
+Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
+proyecto Debian.
+
 Aviso sobre terceros
 ----
 
