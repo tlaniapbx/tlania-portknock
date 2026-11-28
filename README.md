@@ -73,9 +73,10 @@ telefonía, las voces de Tania y la distribución completa con su instalador y s
 Licencia
 ----
 
-GPL-3.0 o posterior, como el resto de los módulos de Tlania (ver `LICENSE`, `NOTICE` y las
-cabeceras de cada archivo); el programa original solo declaraba "GPL", sin versión. Aviso de
-licencia que conservaba este repositorio (GPLv2 o posterior):
+Ningún archivo fuente lleva una cabecera con versión de licencia; el programa original solo declaraba
+"GPL", sin versión, y `NOTICE` declara GPL-3.0 o posterior para la distribución (ver `LICENSE`,
+`NOTICE`, `COPYRIGHT.md` y `docs/legal/PROVENANCE.md`). Los archivos sin cabecera tienen licencia sin
+determinar. Aviso de licencia que conservaba este repositorio (GPLv2 o posterior):
 
 >This program is free software; you can redistribute it and/or
 >modify it under the terms of the GNU General Public License

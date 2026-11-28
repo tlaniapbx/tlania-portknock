@@ -1,0 +1,46 @@
+version = 1
+
+# REUSE.toml: covers only files that carry no SPDX tag. precedence = "closest": a tag inside
+# a file always wins; this file never overrides a file header. Evidence: COPYRIGHT.md, THIRD_PARTY.md,
+# docs/legal/PROVENANCE.md. LicenseRef-Tlania-Unresolved = license not determined; no license is granted
+# or implied. No license is assigned to a file only because of a repository-level label (NOTICE, README,
+# debian/copyright) or by path: S19 header-text rule (no header -> not assigned).
+
+# media: logo and art have no documented license or author (media incident MED-01)
+[[annotations]]
+path = [
+  "docs/images/cenefa-greca-escalonada-01.webp",
+  "docs/images/tlania-logo.webp",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
+
+# files without header or tag: license not determined; holder not asserted per file (see COPYRIGHT.md, incident register unresolved-licenses.csv)
+[[annotations]]
+path = [
+  ".github/ci/deb13.sh",
+  ".github/ci/deps",
+  ".github/workflows/deb13.yml",
+  ".gitleaks.toml",
+  "CONTRIBUTING.md",
+  "Makefile",
+  "NOTICE",
+  "README.md",
+  "SECURITY.md",
+  "THIRD_PARTY.md",
+  "debian/changelog",
+  "debian/control",
+  "debian/copyright",
+  "debian/rules",
+  "debian/source/format",
+  "debian/tlania-portknock.docs",
+  "debian/tlania-portknock.install",
+  "debian/tlania-portknock.manpages",
+  "debian/udp-portknock.8",
+  "tests/no_issabel/keep.txt",
+  "udp-portknock.c",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
