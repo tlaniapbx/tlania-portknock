@@ -1,7 +1,7 @@
 Source: tlania-portknock
 Section: admin
 Priority: optional
-Maintainer: Evert Daniel Romero Garrido <taniapbx@gmail.com>
+Maintainer: Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 Build-Depends: debhelper-compat (= 13),
                libpcap-dev
 Standards-Version: 4.7.2

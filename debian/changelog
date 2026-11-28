@@ -3,7 +3,7 @@ tlania-portknock (5.0.0.7) trixie; urgency=medium
   * Maintainer is the official project identity (FX-51); Homepage, Vcs and
     Source fields point at github.com/tlaniapbx.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 04:13:19 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Mon, 23 Nov 2026 04:13:19 +0000
 
 tlania-portknock (5.0.0.6) trixie; urgency=medium
 
@@ -15,4 +15,4 @@ tlania-portknock (5.0.0.6) trixie; urgency=medium
     dh_auto_test.
   * Manual page udp-portknock(8) added.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 12:00:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 12:00:00 +0000
