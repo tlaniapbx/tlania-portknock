@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # shellcheck disable=SC2016,SC2034  # check() evaluates its condition text later, in eval (variables are read there)
 # Built .deb of tlania-portknock (R2-R4, R9; T15.4e): control fields, contents and the
 # hardening of udp-portknock read with dpkg-deb from the package itself (no spec parsing),

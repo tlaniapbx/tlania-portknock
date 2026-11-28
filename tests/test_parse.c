@@ -1,4 +1,10 @@
 /*
+ * Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ *
+ * SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+/*
  * Pruebas unitarias del analizador de paquetes y del limitador de tasa de udp-portknock. El código
  * fuente del demonio se incluye con UNIT_TEST definido, lo que deja fuera main() y el
  * código de libpcap. Cada trama se copia en un búfer de exactamente su longitud capturada

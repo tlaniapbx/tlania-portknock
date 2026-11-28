@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Gate (Tlania D12, T3.0): no shipped file may point at the upstream servers
 # (issabel.org, issabel.com, issabel.guru) nor at third-party endpoints the code used
 # to call (ipwhois.app) or advertise (patreon.com). A Tlania server must not phone home.

@@ -1,4 +1,8 @@
 #!/bin/sh
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Ejecuta las pruebas unitarias del analizador de udp-portknock (bajo ASan/UBSan cuando
 # el compilador puede enlazarlas); debian/rules las corre en dh_auto_test. La salida de la compilación va a un
 # directorio temporal fuera del árbol de fuentes.
