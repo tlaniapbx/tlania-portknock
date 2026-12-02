@@ -27,4 +27,4 @@ fi
 $CC $warn $flags -o "$work/test_parse" "$here/test_parse.c"
 "$work/test_parse"
 
-# tests/check-packaging.sh inspects the built .deb: it runs in CI after the build, not here
+# tests/check-packaging.sh inspecciona el .deb construido: se ejecuta en CI después de la construcción, no aquí

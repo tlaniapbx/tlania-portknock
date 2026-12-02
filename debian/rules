@@ -1,15 +1,15 @@
 #!/usr/bin/make -f
-# tlania-portknock: one C program built with the repository Makefile, which takes CC,
-# CPPFLAGS, CFLAGS, LDFLAGS and LDLIBS from the environment (dh exports dpkg-buildflags).
+# tlania-portknock: un programa en C construido con el Makefile del repositorio, que toma CC,
+# CPPFLAGS, CFLAGS, LDFLAGS y LDLIBS del entorno (dh exporta dpkg-buildflags).
 
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all
-# Debian amd64 baseline (x86-64-v1, D22): no CPU-specific code
+# Línea base de Debian amd64 (x86-64-v1): sin código específico de CPU
 export DEB_CFLAGS_MAINT_STRIP = -march=native -mtune=native
 
 %:
 	dh $@
 
-# the tests of the old %check (parser unit tests), skipped with DEB_BUILD_OPTIONS=nocheck
+# las pruebas del antiguo %check (pruebas unitarias del analizador), omitidas con DEB_BUILD_OPTIONS=nocheck
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
 	tests/run-tests.sh

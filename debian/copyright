@@ -2,7 +2,7 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: tlania-portknock
 Upstream-Contact: Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 Source: https://github.com/tlaniapbx/tlania-portknock
-Comment: Generated from LICENSE, NOTICE and THIRD_PARTY.md of the repository (R10).
+Comment: Generado a partir de LICENSE, NOTICE y THIRD_PARTY.md del repositorio.
  License of the component: GPL-3.0-or-later.
  The repository bundles no third-party code. Nothing was relicensed: every file
  keeps its original license and copyright header.

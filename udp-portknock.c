@@ -13,7 +13,7 @@
  * por dirección de origen y el número de hijos validadores concurrentes está
  * limitado.
  *
- * Usage: udp-portknock -i interface -p udp-port -s /path/to/validator [-P pidfile]
+ * Uso: udp-portknock -i interface -p udp-port -s /path/to/validator [-P pidfile]
  */
 
 #define _DEFAULT_SOURCE
@@ -330,10 +330,10 @@ static int valid_interface(const char * s)
 }
 
 /*
- -i interface to listen on
- -s program to run on a valid knock (absolute path)
- -p UDP port to listen on
- -P PID file (default /run/udp-portknock-<interface>.pid)
+ -i interfaz en la que escuchar
+ -s programa que se ejecuta ante un knock válido (ruta absoluta)
+ -p puerto UDP en el que escuchar
+ -P archivo PID (por omisión /run/udp-portknock-<interface>.pid)
 */
 static int PortKnock_fill_parameters(PortKnock * pk, int argc, char * const argv[])
 {
