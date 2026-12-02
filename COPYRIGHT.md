@@ -4,28 +4,43 @@ SPDX-License-Identifier: GPL-3.0-or-later
 -->
 # Copyright - tlania-portknock
 
-Not legal advice and not a legal certification of compliance. Facts below come from file headers,
-`NOTICE`, `THIRD_PARTY.md` and git history; unknown values are `NOASSERTION`.
+Este documento no constituye asesoría legal ni una certificación de cumplimiento legal. Los datos
+provienen de las cabeceras de los archivos, de `NOTICE`, de `THIRD_PARTY.md` y del historial de git;
+los valores desconocidos se escriben `NOASSERTION`.
 
-Tlania PBX is an independent open source project based on Issabel 5. Original copyright notices
-are kept verbatim in every file (see `docs/legal/PROVENANCE.md` for the origin of this repository).
-The Tlania credit holder is Evert Daniel Romero Garrido <tlaniapbx@gmail.com>; it is recorded only for
-verified own modifications or original files, never for upstream code.
+Tlania PBX es un proyecto independiente de código abierto basado en Issabel 5. Los avisos de
+copyright originales se conservan sin cambios en cada archivo (el origen de este repositorio está
+descrito en `docs/legal/PROVENANCE.md`). El titular del crédito de Tlania es Evert Daniel Romero
+Garrido <tlaniapbx@gmail.com>; se registra solo para modificaciones propias verificadas o para
+archivos originales, nunca para código de origen externo (*upstream*).
 
-## Holders per component
+## Titulares por componente
 
-| Component | Holders | Original or modified | License |
+| Componente | Titulares | Original o modificado | Licencia |
 |---|---|---|---|
-| udp-portknock.c, Makefile, debian/udp-portknock.8 | Issabel Foundation and contributors; PaloSanto Solutions S.A. (collective names from NOTICE; no per-file holder) | Inherited; modified by Tlania per git | No header: license not determined |
-| tests/ (files tagged with SPDX) | 2026 Evert Daniel Romero Garrido | Original Tlania | GPL-3.0-or-later (SPDX tag) |
+| udp-portknock.c, Makefile, debian/udp-portknock.8 | Issabel Foundation and contributors; PaloSanto Solutions S.A. (nombres colectivos de `NOTICE`; sin titular por archivo) | Heredados; modificados por Tlania según git | Sin cabecera: licencia no determinada |
+| tests/ (archivos con etiqueta SPDX) | 2026 Evert Daniel Romero Garrido | Original de Tlania | GPL-3.0-or-later (etiqueta SPDX) |
 
-## Original and Tlania work
+## Original y trabajo de Tlania
 
-- Original: udp-portknock.c carries no license header. The original program declared only "GPL" without a version (README); NOTICE declares GPL-3.0-or-later and LICENSE is GPLv3. Per-file original license of header-less files: NOASSERTION.
-- Tlania modifications: Modifications of udp-portknock.c for EL10/Debian (safe parsing, immediate capture, IPv4 header after the PPP header; commits 2026-11-16 to 2026-11-19), unit tests, Debian packaging, CI and documentation, committed by Evert Daniel Romero Garrido; the first commit of the repository (2017) is by Nicolas Gudino.
+- **Original:** udp-portknock.c no lleva cabecera de licencia. El programa original declaraba solo «GPL» sin versión (README); `NOTICE` declara GPL-3.0-or-later y LICENSE es la GPLv3. Licencia original por archivo de los archivos sin cabecera: NOASSERTION.
+- **Modificaciones de Tlania:** modificaciones de udp-portknock.c para EL10/Debian (análisis seguro, captura inmediata, cabecera IPv4 después de la cabecera PPP; commits del 2026-11-16 al 2026-11-19), pruebas unitarias, empaquetado de Debian, CI y documentación, confirmados por Evert Daniel Romero Garrido; el primer commit del repositorio (2017) es de Nicolas Gudino.
+- Los avisos de copyright, los autores, los titulares y los avisos de licencia originales se conservan sin cambios; no se quitó ni se reemplazó ninguno.
+- El crédito de Tlania se añade solo para modificaciones verificadas o archivos originales, nunca para código heredado.
+- El texto de la cabecera de cada archivo determina su licencia; las etiquetas de `LICENSE`, `NOTICE`, `README.md` y `debian/copyright` no la sustituyen.
+- Los componentes de terceros conservan sus propios titulares y licencias (ver `THIRD_PARTY.md`).
 
-## Pending
+## Archivos sin licencia determinada
 
-- Files without a license header are mapped in `REUSE.toml` to `LicenseRef-Tlania-Unresolved` (license not
-  determined, no license granted by the placeholder). Incident register: `tlania-distro/reports/license-audit/unresolved-licenses.csv` (UL-010).
-- Logo and art under `docs/images/` have no documented license or author (media incident MED-01).
+Los archivos sin cabecera de licencia se asignan en `REUSE.toml` a `LicenseRef-Tlania-Unresolved`:
+la licencia no está determinada y ese marcador no concede ninguna licencia. El registro de casos
+pendientes está en `reports/license-audit/unresolved-licenses.csv`, en el repositorio
+[tlania-distro](https://github.com/tlaniapbx/tlania-distro).
+
+El logotipo y el arte de `docs/images/` no tienen licencia ni autor documentados: el titular
+declarado es Evert Daniel Romero Garrido y la licencia no está determinada.
+
+La distribución Tlania deriva de Issabel (Issabel Foundation and contributors), que a su vez deriva
+de Elastix (PaloSanto Solutions S.A.); issabelPBX deriva de FreePBX 2.x. El linaje se conserva en
+`NOTICE`. El nombre y el logotipo de Tlania, como marca, no están licenciados por la concesión de
+derechos de autor.

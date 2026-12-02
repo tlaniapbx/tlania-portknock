@@ -2,24 +2,29 @@
 SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 SPDX-License-Identifier: GPL-3.0-or-later
 -->
-# Provenance - tlania-portknock
+# Procedencia - tlania-portknock
 
-Not legal advice. Unknown values are `NOASSERTION`; none is guessed.
+Este documento no constituye asesoría legal. Registra de dónde proviene `tlania-portknock` para poder
+rastrear la cadena de licencias. Los valores desconocidos se escriben `NOASSERTION`; ninguno se
+supone.
 
-| Item | Value |
-|---|---|
-| Tlania repository | https://github.com/tlaniapbx/tlania-portknock (git remote `official`) |
-| Upstream project | https://github.com/IssabelFoundation/portknock (naming convention and `tlania-distro/docs/legal/PROVENANCE.md`; no upstream remote is configured here, so it is not verifiable from the local remotes) |
-| Upstream branch | NOASSERTION (not derivable offline; no `upstream/*` refs) |
-| Fork-point commit | NOASSERTION (git history was rewritten once with filter-repo; not derivable offline) |
-| Original license (by evidence) | udp-portknock.c carries no license header. The original program declared only "GPL" without a version (README); NOTICE declares GPL-3.0-or-later and LICENSE is GPLv3. Per-file original license of header-less files: NOASSERTION. |
-| Current branch | `chore/license-compliance` (from `debian13`) |
+| Dato | Valor | Evidencia |
+|---|---|---|
+| Repositorio de Tlania | https://github.com/tlaniapbx/tlania-portknock | `git remote -v`: remoto `official` |
+| Proyecto original (upstream) | https://github.com/IssabelFoundation/portknock | Convención de nombres y `docs/legal/PROVENANCE.md` de tlania-distro; aquí no hay ningún remoto upstream configurado, por lo que no se puede comprobar con los remotos locales |
+| Rama del upstream | NOASSERTION | No se puede obtener sin conexión; no hay referencias `upstream/*` |
+| Commit del punto de bifurcación | NOASSERTION | El historial de git se reescribió una vez con filter-repo; no se puede obtener sin conexión |
+| Primer commit local | NOASSERTION | No se puede calcular sin conexión |
+| Licencia original (por evidencia) | udp-portknock.c no lleva cabecera de licencia. El programa original declaraba solo «GPL» sin versión (README); `NOTICE` declara GPL-3.0-or-later y LICENSE es la GPLv3. Licencia original por archivo de los archivos sin cabecera: NOASSERTION. | Cabeceras de los archivos; `NOTICE`; `REUSE.toml` |
 
-## Tlania changes
+## Cambios de Tlania
 
-Modifications of udp-portknock.c for EL10/Debian (safe parsing, immediate capture, IPv4 header after the PPP header; commits 2026-11-16 to 2026-11-19), unit tests, Debian packaging, CI and documentation, committed by Evert Daniel Romero Garrido; the first commit of the repository (2017) is by Nicolas Gudino.
+Modificaciones de udp-portknock.c para EL10/Debian (análisis seguro, captura inmediata, cabecera IPv4 después de la cabecera PPP; commits del 2026-11-16 al 2026-11-19), pruebas unitarias, empaquetado de Debian, CI y documentación, confirmados por Evert Daniel Romero Garrido; el primer commit del repositorio (2017) es de Nicolas Gudino.
 
-## Notes
+## Notas
 
-The upstream chain is Elastix (PaloSanto Solutions S.A.) to Issabel to Tlania PBX. The incident for this
-repository is UL-010 in `tlania-distro/reports/license-audit/unresolved-licenses.csv`.
+La cadena de origen es Elastix (PaloSanto Solutions S.A.), luego Issabel y luego Tlania PBX. Las
+licencias sin determinar se registran en `reports/license-audit/unresolved-licenses.csv` del
+repositorio [tlania-distro](https://github.com/tlaniapbx/tlania-distro); los archivos asignados a
+`LicenseRef-Tlania-Unresolved` en `REUSE.toml` forman parte de ese registro. Evidencia y puntos
+abiertos: `COPYRIGHT.md`, `REUSE.toml`, `NOTICE` y `THIRD_PARTY.md`.
