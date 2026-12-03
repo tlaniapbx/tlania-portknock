@@ -1,7 +1,7 @@
-.TH UDP-PORTKNOCK 8 "2026-11-22" "tlania-portknock" "System Administration"
-.SH NAME
-udp-portknock \- single-packet port-knocking listener
-.SH SYNOPSIS
+.TH UDP-PORTKNOCK 8 "2026-11-22" "tlania-portknock" "Administración del sistema"
+.SH NOMBRE
+udp-portknock \- escucha de port-knocking de un solo paquete
+.SH SINOPSIS
 .B udp-portknock
 .B \-i
 .I interface
@@ -11,35 +11,35 @@ udp-portknock \- single-packet port-knocking listener
 .I /path/to/validator
 .RB [ \-P
 .IR pidfile ]
-.SH DESCRIPTION
+.SH DESCRIPCIÓN
 .B udp-portknock
-captures with libpcap the IPv4 UDP packets sent to
+captura con libpcap los paquetes UDP IPv4 enviados a
 .I udp-port
-on
+en
 .IR interface ,
-checks that the payload is a well-formed knock
+comprueba que la carga útil sea un knock bien formado
 .RI ( username : base64payload )
-and runs the validator with
+y ejecuta el validador con
 .BR execv (3)
-(no shell) as
+(sin shell) así
 .IP
 .I validator interface source-ipv4 username base64payload
 .PP
-Decryption and authorization belong to the validator. Knocks are rate limited per
-source address and the number of concurrent validator processes is bounded.
-The program must run as root (packet capture).
-.SH OPTIONS
+El descifrado y la autorización corresponden al validador. Los knocks tienen límite de frecuencia por
+dirección de origen y el número de procesos validadores concurrentes está acotado.
+El programa debe ejecutarse como root (captura de paquetes).
+.SH OPCIONES
 .TP
 .BI \-i " interface"
-network interface to listen on.
+interfaz de red en la que escuchar.
 .TP
 .BI \-p " udp-port"
-UDP destination port of the knock packets.
+puerto UDP de destino de los paquetes knock.
 .TP
 .BI \-s " /path/to/validator"
-absolute path of the executable run for every well-formed knock.
+ruta absoluta del ejecutable que se ejecuta con cada knock bien formado.
 .TP
 .BI \-P " pidfile"
-write the process id to this file.
-.SH SEE ALSO
-The tlania-portknock.service unit of tlania-security runs this program.
+escribe el identificador del proceso en este archivo.
+.SH VÉASE TAMBIÉN
+La unidad tlania-portknock.service de tlania-security ejecuta este programa.
