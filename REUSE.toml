@@ -22,6 +22,7 @@ path = [
   ".github/ci/deb13.sh",
   ".github/ci/deps",
   ".github/workflows/deb13.yml",
+  ".gitignore",
   ".gitleaks.toml",
   "CONTRIBUTING.md",
   "Makefile",
