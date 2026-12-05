@@ -7,16 +7,26 @@ version = 1
 # debian/copyright) or by path: S19 header-text rule (no header -> not assigned).
 
 # media: logo and art have no documented license or author (media incident MED-01)
+# files without header or tag: license not determined; holder not asserted per file (see COPYRIGHT.md, incident register unresolved-licenses.csv)
+
+# --- UL-058, decisión del propietario D-A (2026-12-04): texto heredado de IssabelFoundation/portknock (master,
+# cef9270) sin aviso propio, con cambios de Tlania (titular adicional con los años de sus commits). Concesión del
+# origen: README.md:22, «GPLv2 or Later» («either version 2 of the License, or (at your option) any later
+# version»). Registro: tlania-distro docs/legal/LICENSE-POLICY.md, sección 6.
 [[annotations]]
 path = [
-  "docs/images/cenefa-greca-escalonada-01.webp",
-  "docs/images/tlania-logo.webp",
+  "Makefile",
+  "README.md",
+  "udp-portknock.c",
 ]
 precedence = "closest"
-SPDX-FileCopyrightText = "NOASSERTION"
-SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
+SPDX-FileCopyrightText = ["Issabel Foundation and contributors", "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"]
+SPDX-License-Identifier = "GPL-2.0-or-later"
 
-# files without header or tag: license not determined; holder not asserted per file (see COPYRIGHT.md, incident register unresolved-licenses.csv)
+# --- UL-058, decisión del propietario D-B (2026-12-04): historial solo de Tlania. Cada archivo se comparó con
+# todo el historial de IssabelFoundation/portknock (master, cef9270) por contenido, ruta, nombre y similitud de
+# texto >= 0.6 sin encontrar contraparte. Licencia del repositorio y titular de Tlania. Registro: tlania-distro
+# docs/legal/LICENSE-POLICY.md, sección 6.
 [[annotations]]
 path = [
   ".github/ci/deb13.sh",
@@ -25,9 +35,7 @@ path = [
   ".gitignore",
   ".gitleaks.toml",
   "CONTRIBUTING.md",
-  "Makefile",
   "NOTICE",
-  "README.md",
   "SECURITY.md",
   "THIRD_PARTY.md",
   "debian/changelog",
@@ -40,8 +48,18 @@ path = [
   "debian/tlania-portknock.manpages",
   "debian/udp-portknock.8",
   "tests/no_issabel/keep.txt",
-  "udp-portknock.c",
 ]
 precedence = "closest"
-SPDX-FileCopyrightText = "NOASSERTION"
-SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# --- UL-058, decisión del propietario D-D (2026-12-04): logotipo y arte de grecas de Tlania (MED-01). Registro:
+# tlania-distro docs/legal/LICENSE-POLICY.md, sección 6.
+[[annotations]]
+path = [
+  "docs/images/cenefa-greca-escalonada-01.webp",
+  "docs/images/tlania-logo.webp",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
